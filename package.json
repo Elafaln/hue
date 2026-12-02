@@ -1,0 +1,9 @@
+{
+  "name": "hue-color-studio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Hue color analysis site with a small Node.js API",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

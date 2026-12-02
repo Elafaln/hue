@@ -1,0 +1,1598 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hue — AI Color Studio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #f8f5f0;
+  --card: #fffdf9;
+  --ink: #302b26;
+  --muted: #82796f;
+  --line: #e7dfd5;
+  --accent: #846c58;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'DM Sans', sans-serif;
+}
+
+header {
+  padding: 20px 7%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--line);
+  gap: 20px;
+}
+
+.logo {
+  font: 32px 'Playfair Display', serif;
+}
+
+.logo span {
+  color: #ad8768;
+}
+
+nav {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+nav button {
+  border: none;
+  background: none;
+  color: var(--muted);
+  font-size: 12px;
+  cursor: pointer;
+  padding: 8px 0;
+}
+
+nav button.active,
+nav button:hover {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 48px 20px 70px;
+  min-height: 75vh;
+}
+
+.page {
+  display: none;
+}
+
+.page.active {
+  display: block;
+}
+
+.hero {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.eyebrow {
+  color: var(--accent);
+  font-size: 10px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+h1 {
+  font: clamp(38px, 7vw, 60px)/1.12
+    'Playfair Display', serif;
+  margin: 15px 0;
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 1.8;
+  font-size: 13px;
+  max-width: 520px;
+  margin: auto;
+}
+
+.home-hero {
+  padding: 75px 10px 90px;
+}
+
+.hero-buttons {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  align-items: start;
+}
+
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 25px;
+}
+
+h2 {
+  font: 25px 'Playfair Display', serif;
+  margin: 0 0 10px;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0 0 20px;
+}
+
+.feature {
+  min-height: 260px;
+}
+
+.feature-icon {
+  font-size: 45px;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.text-link {
+  font-size: 12px;
+  color: var(--accent);
+  font-weight: 700;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+}
+
+.home-bottom {
+  text-align: center;
+  margin-top: 30px;
+  padding: 50px 20px;
+}
+
+.home-bottom .sub {
+  max-width: 450px;
+  margin: 12px auto 24px;
+}
+
+button,
+.btn {
+  font-family: 'DM Sans', sans-serif;
+}
+
+.btn {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  border: 1px solid var(--line);
+  padding: 14px 18px;
+  border-radius: 3px;
+  text-align: center;
+}
+
+.primary {
+  background: #302d27;
+  color: white;
+  border-color: #302d27;
+}
+
+.primary:hover {
+  background: #62503f;
+}
+
+.secondary {
+  background: transparent;
+  color: var(--ink);
+}
+
+.secondary:hover {
+  background: #f1e9df;
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.full-width {
+  width: 100%;
+  display: block;
+  margin-top: 16px;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  margin-top: 12px;
+}
+
+.note {
+  font-size: 10px;
+  color: var(--muted);
+  line-height: 1.8;
+  margin-top: 14px;
+}
+
+.status {
+  margin-top: 12px;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--accent);
+}
+
+.error {
+  color: #a44942;
+}
+
+.camera {
+  position: relative;
+  background: #282621;
+  border-radius: 5px;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.camera video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  display: none;
+}
+
+.camera.active video {
+  display: block;
+}
+
+.placeholder {
+  text-align: center;
+  color: #ddd3c8;
+  padding: 25px;
+}
+
+.placeholder p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.overlay {
+  display: none;
+  position: absolute;
+  inset: 9% 12%;
+  border: 1px solid #ffffff9c;
+  border-radius: 48% 48% 43% 43%;
+  pointer-events: none;
+}
+
+.camera.active .overlay {
+  display: block;
+}
+
+.camera.active .placeholder {
+  display: none;
+}
+
+.camera-hint {
+  display: none;
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  text-align: center;
+  color: white;
+  font-size: 10px;
+  background: #0007;
+  padding: 9px;
+}
+
+.camera.active .camera-hint {
+  display: block;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 45px 10px;
+}
+
+.result-top,
+.saved-season {
+  padding: 18px;
+  background: #f1e9df;
+  border-radius: 4px;
+  margin: 18px 0;
+}
+
+.result-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+}
+
+.result-name {
+  font: 34px 'Playfair Display', serif;
+  margin: 8px 0;
+}
+
+.result-desc {
+  font-size: 12px;
+  line-height: 1.8;
+  color: #675e54;
+}
+
+.skin-preview,
+.selected-color {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.skin-dot {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  border: 1px solid #0002;
+  background: #e7dfd5;
+  flex-shrink: 0;
+}
+
+.small {
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+.section-title {
+  font: 21px 'Playfair Display', serif;
+  margin: 25px 0 12px;
+}
+
+.palette {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 7px;
+}
+
+.swatch {
+  height: 75px;
+  border-radius: 3px;
+  border: 1px solid #0000000b;
+}
+
+.swatch-name {
+  text-align: center;
+  font-size: 9px;
+  color: var(--muted);
+  margin-top: 6px;
+  overflow-wrap: anywhere;
+}
+
+.palette-item {
+  cursor: pointer;
+}
+
+.tip {
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.tip::before {
+  content: '✳ ';
+  color: var(--accent);
+}
+
+.upload-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 2px dashed #d6c7b8;
+  background: #faf6f1;
+  min-height: 220px;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: center;
+  padding: 25px;
+}
+
+.upload-box:hover {
+  background: #f1e9df;
+}
+
+.upload-symbol {
+  font-size: 45px;
+  color: var(--accent);
+}
+
+.upload-box span:last-of-type {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.outfit-preview {
+  width: 100%;
+  max-height: 420px;
+  object-fit: contain;
+  border-radius: 5px;
+  margin-top: 18px;
+  cursor: crosshair;
+  background: #f1e9df;
+}
+
+.comparison {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 30px;
+  text-align: center;
+  margin: 25px 0;
+}
+
+.large-dot {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 8px;
+}
+
+.compare-symbol {
+  color: var(--accent);
+  font-size: 25px;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  border-top: 1px solid var(--line);
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+}
+
+@media (max-width: 700px) {
+  header {
+    padding: 18px;
+    flex-direction: column;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 15px;
+  }
+
+  main {
+    padding: 35px 14px 50px;
+  }
+
+  .layout,
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .card {
+    padding: 19px;
+  }
+
+  .home-hero {
+    padding: 40px 5px 55px;
+  }
+
+  .feature {
+    min-height: auto;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">hue<span>.</span></div>
+
+  <nav>
+    <button class="active" data-target="home"
+            onclick="showPage('home')">Home</button>
+    <button data-target="analysis"
+            onclick="showPage('analysis')">Color Analysis</button>
+    <button data-target="checker"
+            onclick="showPage('checker')">Outfit Checker</button>
+  </nav>
+</header>
+
+<main>
+
+<!-- HOME PAGE -->
+
+<section id="home" class="page active">
+
+  <div class="hero home-hero">
+    <div class="eyebrow">WELCOME TO HUE STUDIO</div>
+    <h1>Discover the colors<br>made for you.</h1>
+
+    <p>
+      Explore your personal color palette, understand
+      your undertone, and discover which clothing
+      colors complement your features.
+    </p>
+
+    <div class="hero-buttons">
+      <button class="btn primary"
+              onclick="showPage('analysis')">
+        Discover my colors
+      </button>
+      <button class="btn secondary"
+              onclick="showPage('checker')">
+        Check an outfit
+      </button>
+    </div>
+  </div>
+
+  <div class="features">
+
+    <article class="card feature">
+      <div class="feature-icon">◎</div>
+      <h2>01. Scan your colors</h2>
+      <p class="sub">
+        Use your camera to estimate your skin undertone
+        and discover your seasonal color palette.
+      </p>
+      <button class="text-link"
+              onclick="showPage('analysis')">
+        Start color analysis →
+      </button>
+    </article>
+
+    <article class="card feature">
+      <div class="feature-icon">✳</div>
+      <h2>02. Discover your palette</h2>
+      <p class="sub">
+        Explore recommended shades inspired by
+        your estimated color season.
+      </p>
+      <button class="text-link"
+              onclick="showPage('analysis')">
+        View your palette →
+      </button>
+    </article>
+
+    <article class="card feature">
+      <div class="feature-icon">◇</div>
+      <h2>03. Check your outfit</h2>
+      <p class="sub">
+        Upload a clothing photo and compare its colors
+        with your previously saved analysis.
+      </p>
+      <button class="text-link"
+              onclick="showPage('checker')">
+        Check clothing colors →
+      </button>
+    </article>
+
+  </div>
+
+  <section class="card home-bottom">
+    <div class="eyebrow">YOUR PERSONAL STYLE JOURNEY</div>
+    <h2>Wear colors with confidence.</h2>
+    <p class="sub">
+      Your color season is a starting point for
+      experimenting with outfits, accessories,
+      makeup, and more.
+    </p>
+    <button class="btn primary"
+            onclick="showPage('analysis')">
+      Get started
+    </button>
+  </section>
+
+</section>
+
+<!-- COLOR ANALYSIS PAGE -->
+
+<section id="analysis" class="page">
+
+  <div class="hero">
+    <div class="eyebrow">YOUR COLOR, DISCOVERED</div>
+    <h1>Meet your colors.</h1>
+    <p>
+      Use your camera to estimate your skin undertone
+      and discover a personalized seasonal palette.
+    </p>
+  </div>
+
+  <div class="layout">
+
+    <section class="card">
+      <h2>Camera color scan</h2>
+      <p class="sub">
+        Face a window with indirect daylight.
+        Avoid filters and colored lighting.
+      </p>
+
+      <div class="camera" id="cameraBox">
+        <video id="video" autoplay playsinline muted></video>
+        <div class="overlay"></div>
+
+        <div class="placeholder">
+          <div class="feature-icon">◎</div>
+          <strong>Your camera preview</strong>
+          <p>
+            Position your face inside the outline
+            with your forehead and cheeks visible.
+          </p>
+        </div>
+
+        <div class="camera-hint">
+          Face forward · Natural daylight · No filters
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="startBtn">
+          Enable camera
+        </button>
+        <button class="secondary" id="scanBtn" disabled>
+          Scan my colors
+        </button>
+      </div>
+
+      <div class="status" id="status">
+        Your camera starts only after permission.
+      </div>
+
+      <p class="note">
+        Camera images are processed locally in your browser.
+        Camera access generally requires HTTPS or localhost.
+      </p>
+
+      <canvas id="canvas" hidden></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Your color report</h2>
+      <p class="sub">
+        Your estimated undertone, seasonal palette,
+        and styling inspiration.
+      </p>
+
+      <div id="empty" class="empty-state">
+        <div class="feature-icon">✳</div>
+        <h2>Your palette awaits.</h2>
+        <p class="sub">
+          Scan your face in natural light to discover
+          your suggested colors.
+        </p>
+      </div>
+
+      <div id="results" hidden>
+        <div class="result-top">
+          <div class="result-label">ESTIMATED UNDERTONE</div>
+          <div class="result-name" id="undertone"></div>
+          <p class="result-desc" id="undertoneDesc"></p>
+        </div>
+
+        <div class="skin-preview">
+          <div class="skin-dot" id="skinDot"></div>
+          <div>
+            <strong>Sampled skin color</strong>
+            <div class="small" id="sampleHex"></div>
+          </div>
+        </div>
+
+        <div class="result-label">
+          YOUR SUGGESTED COLOR SEASON
+        </div>
+        <div class="result-name" id="seasonName"></div>
+        <p class="result-desc" id="seasonDesc"></p>
+
+        <h3 class="section-title">Your palette</h3>
+        <div class="palette" id="palette"></div>
+
+        <h3 class="section-title">Colors to try</h3>
+        <div id="tips"></div>
+
+        <p class="note">
+          This is an approximate camera-based estimate,
+          not a professionally validated seasonal analysis.
+        </p>
+
+        <button class="btn primary full-width"
+                onclick="showPage('checker')">
+          Check clothing with my palette
+        </button>
+
+        <button class="btn secondary full-width"
+                id="againBtn">
+          Scan again
+        </button>
+      </div>
+    </section>
+
+  </div>
+</section>
+
+<!-- OUTFIT CHECKER PAGE -->
+
+<section id="checker" class="page">
+
+  <div class="hero">
+    <div class="eyebrow">YOUR PERSONAL STYLE ASSISTANT</div>
+    <h1>Does this color suit you?</h1>
+    <p>
+      Upload a photo of clothing, a hijab, or an accessory
+      and compare its color with your saved analysis.
+    </p>
+  </div>
+
+  <div class="layout">
+
+    <section class="card">
+      <h2>Upload your outfit</h2>
+      <p class="sub">
+        Choose a clear photo with natural lighting.
+        Photos with a single clothing item work best.
+      </p>
+
+      <label class="upload-box" for="outfitUpload">
+        <span class="upload-symbol">＋</span>
+        <strong>Choose a photo</strong>
+        <span>JPG, PNG, or WEBP</span>
+        <input type="file" id="outfitUpload"
+               accept="image/*" hidden>
+      </label>
+
+      <div id="photoArea" hidden>
+        <img id="outfitPreview"
+             alt="Uploaded outfit"
+             class="outfit-preview">
+        <p class="note">
+          Click the clothing area in the photo
+          to select the color you want to check.
+        </p>
+      </div>
+
+      <div class="selected-color">
+        <div class="skin-dot" id="selectedDot"></div>
+        <div>
+          <strong>Selected clothing color</strong>
+          <div class="small" id="selectedHex">
+            No color selected
+          </div>
+        </div>
+      </div>
+
+      <button class="btn primary full-width"
+              id="checkBtn" disabled>
+        Check this color
+      </button>
+
+      <div class="status" id="checkerStatus"></div>
+      <canvas id="outfitCanvas" hidden></canvas>
+    </section>
+
+    <section class="card">
+      <h2>Your outfit match</h2>
+      <p class="sub">
+        Compare clothing colors against your
+        saved seasonal color palette.
+      </p>
+
+      <div class="saved-season">
+        <div class="result-label">
+          YOUR SAVED COLOR SEASON
+        </div>
+        <div class="result-name" id="savedSeason">
+          Not scanned yet
+        </div>
+        <p class="result-desc" id="savedMessage">
+          Complete your color analysis first.
+        </p>
+        <button class="text-link"
+                onclick="showPage('analysis')">
+          Go to color analysis →
+        </button>
+      </div>
+
+      <div id="checkerEmpty" class="empty-state">
+        <div class="feature-icon">◇</div>
+        <h2>Your result awaits.</h2>
+        <p class="sub">
+          Upload an outfit photo and select a color
+          to see how it matches your palette.
+        </p>
+      </div>
+
+      <div id="matchResults" hidden>
+        <div class="result-top">
+          <div class="result-label">COLOR COMPATIBILITY</div>
+          <div class="result-name" id="matchTitle"></div>
+          <p class="result-desc" id="matchDescription"></p>
+        </div>
+
+        <div class="comparison">
+          <div>
+            <div class="skin-dot large-dot"
+                 id="clothingDot"></div>
+            <div class="small">Your clothing</div>
+          </div>
+
+          <div class="compare-symbol">↔</div>
+
+          <div>
+            <div class="skin-dot large-dot"
+                 id="closestDot"></div>
+            <div class="small">Closest palette shade</div>
+          </div>
+        </div>
+
+        <p class="result-desc" id="closestColorName"></p>
+
+        <h3 class="section-title">
+          Your recommended palette
+        </h3>
+        <div class="palette" id="checkerPalette"></div>
+
+        <p class="note">
+          This is an approximate color comparison,
+          not a guarantee that a color will or
+          will not suit you.
+        </p>
+      </div>
+    </section>
+
+  </div>
+</section>
+
+</main>
+
+<footer>HUE STUDIO · FIND YOUR OWN COLOR STORY</footer>
+
+<script>
+
+// PAGE NAVIGATION
+
+function showPage(page) {
+  document.querySelectorAll(".page").forEach(section => {
+    section.classList.remove("active");
+  });
+
+  document.getElementById(page).classList.add("active");
+
+  document.querySelectorAll("nav button").forEach(button => {
+    button.classList.toggle(
+      "active",
+      button.dataset.target === page
+    );
+  });
+
+  if (page === "checker") {
+    updateSavedSeason();
+  }
+
+  if (page !== "analysis") {
+    stopCamera();
+  }
+
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+
+// COLOR PALETTES
+
+const seasons = {
+  Spring: {
+    colors: [
+      ["Ivory", "#F4E6C8"],
+      ["Peach", "#F2B49B"],
+      ["Coral", "#E87965"],
+      ["Leaf", "#8BA96B"],
+      ["Aqua", "#80C9C1"]
+    ],
+    desc: "A light, fresh, warm-inspired palette.",
+    tips: [
+      "Try peach, coral, aqua, and fresh greens.",
+      "Explore warm ivory and camel neutrals.",
+      "Gold jewelry may complement these colors."
+    ]
+  },
+
+  Summer: {
+    colors: [
+      ["Soft white", "#F0EDE7"],
+      ["Rose", "#C88F9B"],
+      ["Lavender", "#B8A8D2"],
+      ["Sage", "#9CAD9A"],
+      ["Slate", "#7D98B1"]
+    ],
+    desc: "A soft, cool-inspired palette.",
+    tips: [
+      "Try dusty rose, lavender, and slate blue.",
+      "Explore dove gray and soft white.",
+      "Try silver and pearl accessories."
+    ]
+  },
+
+  Autumn: {
+    colors: [
+      ["Cream", "#E8D8B8"],
+      ["Terracotta", "#B9684A"],
+      ["Olive", "#777A43"],
+      ["Mustard", "#C69B42"],
+      ["Teal", "#397B78"]
+    ],
+    desc: "A rich, earthy, warm-inspired palette.",
+    tips: [
+      "Try terracotta, olive, and warm teal.",
+      "Explore cream, camel, and chocolate.",
+      "Try gold or bronze accessories."
+    ]
+  },
+
+  Winter: {
+    colors: [
+      ["White", "#F8F7F2"],
+      ["Ruby", "#C9364D"],
+      ["Emerald", "#08785B"],
+      ["Cobalt", "#3158B7"],
+      ["Black", "#29272D"]
+    ],
+    desc: "A clear, high-contrast palette.",
+    tips: [
+      "Try cobalt, emerald, and ruby.",
+      "Explore black, white, and charcoal.",
+      "Try silver or polished-metal accessories."
+    ]
+  }
+};
+
+const $ = id => document.getElementById(id);
+
+function getClientId() {
+  let id = localStorage.getItem("hueClientId");
+  if (!id) {
+    id = crypto.randomUUID();
+    localStorage.setItem("hueClientId", id);
+  }
+  return id;
+}
+
+async function loadRemoteAnalysis() {
+  try {
+    const response = await fetch("/api/analysis", {
+      headers: { "X-Client-Id": getClientId() }
+    });
+    if (!response.ok) return;
+    const result = await response.json();
+    if (seasons[result.season]) {
+      localStorage.setItem("hueColorAnalysis", JSON.stringify(result));
+      displayResults(result);
+      updateSavedSeason();
+    }
+  } catch {
+    // Local storage remains available when the API is not hosted.
+  }
+}
+
+function rgbToHex(r, g, b) {
+  return "#" + [r, g, b].map(v =>
+    Math.round(v).toString(16).padStart(2, "0")
+  ).join("").toUpperCase();
+}
+
+function hexToRgb(hex) {
+  return {
+    r: parseInt(hex.slice(1, 3), 16),
+    g: parseInt(hex.slice(3, 5), 16),
+    b: parseInt(hex.slice(5, 7), 16)
+  };
+}
+
+function median(values) {
+  values.sort((a, b) => a - b);
+  return values[Math.floor(values.length / 2)];
+}
+
+function showPalette(id, season) {
+  const container = $(id);
+  container.replaceChildren();
+
+  seasons[season].colors.forEach(([name, hex]) => {
+    const item = document.createElement("div");
+    item.className = "palette-item";
+
+    const swatch = document.createElement("div");
+    swatch.className = "swatch";
+    swatch.style.background = hex;
+
+    const label = document.createElement("div");
+    label.className = "swatch-name";
+    label.textContent = name;
+
+    item.append(swatch, label);
+
+    item.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(hex);
+        label.textContent = "Copied!";
+        setTimeout(() => label.textContent = name, 1200);
+      } catch {
+        label.textContent = hex;
+      }
+    });
+
+    container.appendChild(item);
+  });
+}
+
+// FACE COLOR ANALYSIS
+
+function classify(rgb) {
+  const {r, g, b} = rgb;
+  const total = r + g + b;
+
+  const warm = ((r - b) / total) * 100;
+  const green = ((g - (r + b) / 2) / total) * 100;
+
+  if (green > 2.3 && warm > -1) {
+    return "Olive-leaning";
+  }
+
+  if (warm > 2.8) return "Warm-leaning";
+  if (warm < 0.8) return "Cool-leaning";
+
+  return "Neutral-leaning";
+}
+
+function suggestSeason(tone, rgb) {
+  const {r, g, b} = rgb;
+  const brightness = (r + g + b) / 3;
+  const contrast = Math.max(r, g, b) -
+                   Math.min(r, g, b);
+
+  if (tone === "Warm-leaning" ||
+      tone === "Olive-leaning") {
+    return brightness > 155 ? "Spring" : "Autumn";
+  }
+
+  if (tone === "Cool-leaning") {
+    return brightness > 155 && contrast < 70
+      ? "Summer" : "Winter";
+  }
+
+  return brightness > 165
+    ? "Summer"
+    : contrast > 90 ? "Winter" : "Autumn";
+}
+
+const video = $("video");
+const canvas = $("canvas");
+const ctx = canvas.getContext("2d", {
+  willReadFrequently: true
+});
+
+let stream = null;
+
+function stopCamera() {
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+  }
+
+  stream = null;
+  video.srcObject = null;
+  $("cameraBox").classList.remove("active");
+  $("scanBtn").disabled = true;
+}
+
+$("startBtn").addEventListener("click", async () => {
+  try {
+    stopCamera();
+
+    if (!navigator.mediaDevices?.getUserMedia) {
+      throw new Error(
+        "Camera requires HTTPS or localhost."
+      );
+    }
+
+    $("status").classList.remove("error");
+    $("status").textContent = "Opening camera...";
+
+    stream = await navigator.mediaDevices.getUserMedia({
+      audio: false,
+      video: {
+        facingMode: "user",
+        width: {ideal: 640},
+        height: {ideal: 800}
+      }
+    });
+
+    video.srcObject = stream;
+    await video.play();
+
+    $("cameraBox").classList.add("active");
+    $("scanBtn").disabled = false;
+    $("startBtn").textContent = "Restart camera";
+    $("status").textContent = "Camera ready. Scan now.";
+
+  } catch (error) {
+    $("status").textContent = error.message;
+    $("status").classList.add("error");
+  }
+});
+
+function sampleSkin() {
+  const w = 320;
+  const h = 400;
+
+  canvas.width = w;
+  canvas.height = h;
+
+  ctx.save();
+  ctx.translate(w, 0);
+  ctx.scale(-1, 1);
+  ctx.drawImage(video, 0, 0, w, h);
+  ctx.restore();
+
+  const pixels = ctx.getImageData(0, 0, w, h).data;
+  const rs = [], gs = [], bs = [];
+
+  const regions = [
+    [0.34, 0.34, 0.12, 0.12],
+    [0.54, 0.34, 0.12, 0.12],
+    [0.36, 0.48, 0.10, 0.10],
+    [0.54, 0.48, 0.10, 0.10]
+  ];
+
+  for (const [rx, ry, rw, rh] of regions) {
+    for (let y = Math.floor(ry * h);
+         y < (ry + rh) * h; y += 2) {
+      for (let x = Math.floor(rx * w);
+           x < (rx + rw) * w; x += 2) {
+
+        const i = (y * w + x) * 4;
+        const r = pixels[i];
+        const g = pixels[i + 1];
+        const b = pixels[i + 2];
+
+        const max = Math.max(r, g, b);
+        const min = Math.min(r, g, b);
+        const saturation = max ? (max - min) / max : 0;
+
+        if (
+          r > 45 && g > 25 && b > 15 &&
+          r < 245 && g < 225 &&
+          saturation < 0.60 &&
+          r >= g * 0.82 &&
+          g >= b * 0.70
+        ) {
+          rs.push(r);
+          gs.push(g);
+          bs.push(b);
+        }
+      }
+    }
+  }
+
+  if (rs.length < 80) {
+    throw new Error(
+      "Not enough usable skin pixels. Try natural light."
+    );
+  }
+
+  return {
+    r: median(rs),
+    g: median(gs),
+    b: median(bs)
+  };
+}
+
+function displayResults(result) {
+  const {season, tone, hex} = result;
+
+  $("empty").hidden = true;
+  $("results").hidden = false;
+
+  $("undertone").textContent = tone;
+  $("undertoneDesc").textContent =
+    "An approximate undertone estimate based on " +
+    "sampled camera colors.";
+
+  $("skinDot").style.background = hex;
+  $("sampleHex").textContent = hex;
+
+  $("seasonName").textContent = season;
+  $("seasonDesc").textContent = seasons[season].desc;
+
+  showPalette("palette", season);
+
+  $("tips").replaceChildren();
+
+  seasons[season].tips.forEach(tip => {
+    const div = document.createElement("div");
+    div.className = "tip";
+    div.textContent = tip;
+    $("tips").appendChild(div);
+  });
+}
+
+$("scanBtn").addEventListener("click", () => {
+  try {
+    if (!stream || video.readyState < 2) {
+      throw new Error("Wait for the camera to load.");
+    }
+
+    $("status").classList.remove("error");
+
+    const rgb = sampleSkin();
+    const tone = classify(rgb);
+    const season = suggestSeason(tone, rgb);
+    const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
+
+    const result = {season, tone, hex};
+
+    localStorage.setItem(
+      "hueColorAnalysis",
+      JSON.stringify(result)
+    );
+
+    displayResults(result);
+    updateSavedSeason();
+
+    fetch("/api/analysis", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "X-Client-Id": getClientId()
+      },
+      body: JSON.stringify(result)
+    }).then(response => {
+      if (!response.ok) throw new Error("API save failed");
+      $("status").textContent =
+        "Scan complete! Your palette was saved on this device and to the server.";
+    }).catch(() => {
+      $("status").textContent =
+        "Scan complete! Your palette is saved on this device.";
+    });
+
+    $("status").textContent = "Saving your palette...";
+
+  } catch (error) {
+    $("status").textContent = error.message;
+    $("status").classList.add("error");
+  }
+});
+
+$("againBtn").addEventListener("click", () => {
+  $("results").hidden = true;
+  $("empty").hidden = false;
+  $("status").textContent = "Ready to scan again.";
+});
+
+// OUTFIT CHECKER
+
+let saved = null;
+let selectedRGB = null;
+let imageLoaded = false;
+
+const outfitCanvas = $("outfitCanvas");
+const outfitCtx = outfitCanvas.getContext("2d", {
+  willReadFrequently: true
+});
+
+function updateSavedSeason() {
+  try {
+    saved = JSON.parse(
+      localStorage.getItem("hueColorAnalysis")
+    );
+  } catch {
+    saved = null;
+  }
+
+  if (saved && seasons[saved.season]) {
+    $("savedSeason").textContent = saved.season;
+    $("savedMessage").textContent =
+      "Your saved undertone: " + saved.tone;
+  } else {
+    saved = null;
+    $("savedSeason").textContent = "Not scanned yet";
+    $("savedMessage").textContent =
+      "Scan your face first to save your palette.";
+  }
+
+  $("checkBtn").disabled = !saved || !selectedRGB;
+}
+
+$("outfitUpload").addEventListener("change", e => {
+  const file = e.target.files[0];
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    $("checkerStatus").textContent =
+      "Please choose an image file.";
+    return;
+  }
+
+  const url = URL.createObjectURL(file);
+  const img = new Image();
+
+  imageLoaded = false;
+  selectedRGB = null;
+  $("checkBtn").disabled = true;
+  $("matchResults").hidden = true;
+  $("checkerEmpty").hidden = false;
+  $("selectedHex").textContent = "No color selected";
+  $("selectedDot").style.background = "#e7dfd5";
+
+  img.onload = () => {
+    const scale = Math.min(
+      1, 800 / Math.max(img.width, img.height)
+    );
+
+    outfitCanvas.width = Math.round(img.width * scale);
+    outfitCanvas.height = Math.round(img.height * scale);
+
+    outfitCtx.drawImage(
+      img, 0, 0, outfitCanvas.width, outfitCanvas.height
+    );
+
+    $("outfitPreview").src = url;
+    $("photoArea").hidden = false;
+
+    imageLoaded = true;
+    $("checkerStatus").textContent =
+      "Photo ready. Click on the clothing color.";
+  };
+
+  img.onerror = () => {
+    $("checkerStatus").textContent =
+      "Could not open this photo.";
+    URL.revokeObjectURL(url);
+  };
+
+  img.src = url;
+});
+
+$("outfitPreview").addEventListener("click", e => {
+  if (!imageLoaded) return;
+
+  const rect = e.target.getBoundingClientRect();
+  const imageRatio = outfitCanvas.width /
+                     outfitCanvas.height;
+  const boxRatio = rect.width / rect.height;
+
+  let displayW, displayH, offsetX, offsetY;
+
+  if (imageRatio > boxRatio) {
+    displayW = rect.width;
+    displayH = rect.width / imageRatio;
+    offsetX = 0;
+    offsetY = (rect.height - displayH) / 2;
+  } else {
+    displayH = rect.height;
+    displayW = rect.height * imageRatio;
+    offsetX = (rect.width - displayW) / 2;
+    offsetY = 0;
+  }
+
+  const px = e.clientX - rect.left - offsetX;
+  const py = e.clientY - rect.top - offsetY;
+
+  if (
+    px < 0 || py < 0 ||
+    px >= displayW || py >= displayH
+  ) return;
+
+  const x = Math.floor(
+    px / displayW * outfitCanvas.width
+  );
+  const y = Math.floor(
+    py / displayH * outfitCanvas.height
+  );
+
+  const rs = [], gs = [], bs = [];
+
+  for (let dy = -3; dy <= 3; dy++) {
+    for (let dx = -3; dx <= 3; dx++) {
+      const sx = Math.max(
+        0, Math.min(outfitCanvas.width - 1, x + dx)
+      );
+      const sy = Math.max(
+        0, Math.min(outfitCanvas.height - 1, y + dy)
+      );
+
+      const pixel = outfitCtx.getImageData(
+        sx, sy, 1, 1
+      ).data;
+
+      rs.push(pixel[0]);
+      gs.push(pixel[1]);
+      bs.push(pixel[2]);
+    }
+  }
+
+  selectedRGB = {
+    r: median(rs),
+    g: median(gs),
+    b: median(bs)
+  };
+
+  const hex = rgbToHex(
+    selectedRGB.r,
+    selectedRGB.g,
+    selectedRGB.b
+  );
+
+  $("selectedDot").style.background = hex;
+  $("selectedHex").textContent = hex;
+  $("checkBtn").disabled = !saved;
+
+  $("checkerStatus").textContent = saved
+    ? "Color selected. Ready to check!"
+    : "Complete your face scan first.";
+});
+
+// COLOR COMPARISON
+
+function toLab(rgb) {
+  const values = [rgb.r, rgb.g, rgb.b].map(v => {
+    v /= 255;
+    return v > 0.04045
+      ? Math.pow((v + 0.055) / 1.055, 2.4)
+      : v / 12.92;
+  });
+
+  const [r, g, b] = values;
+
+  let x = (r * 0.4124 + g * 0.3576 +
+           b * 0.1805) / 0.95047;
+  let y = r * 0.2126 + g * 0.7152 + b * 0.0722;
+  let z = (r * 0.0193 + g * 0.1192 +
+           b * 0.9505) / 1.08883;
+
+  const f = t => t > 0.008856
+    ? Math.cbrt(t)
+    : 7.787 * t + 16 / 116;
+
+  x = f(x);
+  y = f(y);
+  z = f(z);
+
+  return {
+    L: 116 * y - 16,
+    a: 500 * (x - y),
+    b: 200 * (y - z)
+  };
+}
+
+function colorDistance(first, second) {
+  const a = toLab(first);
+  const b = toLab(second);
+
+  return Math.sqrt(
+    Math.pow(a.L - b.L, 2) +
+    Math.pow(a.a - b.a, 2) +
+    Math.pow(a.b - b.b, 2)
+  );
+}
+
+$("checkBtn").addEventListener("click", () => {
+  if (!saved || !selectedRGB) return;
+
+  const palette = seasons[saved.season].colors;
+
+  const matches = palette.map(([name, hex]) => ({
+    name,
+    hex,
+    distance: colorDistance(
+      selectedRGB,
+      hexToRgb(hex)
+    )
+  }));
+
+  matches.sort((a, b) => a.distance - b.distance);
+
+  const closest = matches[0];
+  const distance = closest.distance;
+
+  let title, description;
+
+  if (distance < 22) {
+    title = "Great palette match!";
+    description =
+      "This clothing shade is close to a color " +
+      "in your suggested " + saved.season +
+      " palette. It's a great one to experiment with.";
+  } else if (distance < 45) {
+    title = "Worth trying!";
+    description =
+      "This shade has some similarities to your " +
+      "suggested palette. Try it near your face " +
+      "in natural lighting.";
+  } else {
+    title = "Outside your usual palette";
+    description =
+      "This color differs from the shades in your " +
+      "saved palette. That doesn't mean you can't " +
+      "wear it! Try pairing it with your best neutrals.";
+  }
+
+  $("checkerEmpty").hidden = true;
+  $("matchResults").hidden = false;
+
+  $("matchTitle").textContent = title;
+  $("matchDescription").textContent = description;
+
+  $("clothingDot").style.background = rgbToHex(
+    selectedRGB.r,
+    selectedRGB.g,
+    selectedRGB.b
+  );
+
+  $("closestDot").style.background = closest.hex;
+
+  $("closestColorName").textContent =
+    "Closest suggested shade: " + closest.name +
+    " (" + closest.hex + ")";
+
+  showPalette("checkerPalette", saved.season);
+
+  $("checkerStatus").textContent =
+    "Color comparison complete!";
+});
+
+// RESTORE PREVIOUS SCAN
+
+try {
+  const previous = JSON.parse(
+    localStorage.getItem("hueColorAnalysis")
+  );
+
+  if (previous && seasons[previous.season]) {
+    displayResults(previous);
+  }
+} catch {}
+
+updateSavedSeason();
+loadRemoteAnalysis();
+window.addEventListener("pagehide", stopCamera);
+
+</script>
+</body>
+</html>
