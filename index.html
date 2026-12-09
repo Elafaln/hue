@@ -6,522 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hue — AI Color Studio</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
-
-:root {
-  --bg: #f8f5f0;
-  --card: #fffdf9;
-  --ink: #302b26;
-  --muted: #82796f;
-  --line: #e7dfd5;
-  --accent: #846c58;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: 'DM Sans', sans-serif;
-}
-
-header {
-  padding: 20px 7%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid var(--line);
-  gap: 20px;
-}
-
-.logo {
-  font: 32px 'Playfair Display', serif;
-}
-
-.logo span {
-  color: #ad8768;
-}
-
-nav {
-  display: flex;
-  gap: 20px;
-  flex-wrap: wrap;
-}
-
-nav button {
-  border: none;
-  background: none;
-  color: var(--muted);
-  font-size: 12px;
-  cursor: pointer;
-  padding: 8px 0;
-}
-
-nav button.active,
-nav button:hover {
-  color: var(--ink);
-  font-weight: 700;
-}
-
-main {
-  max-width: 1100px;
-  margin: auto;
-  padding: 48px 20px 70px;
-  min-height: 75vh;
-}
-
-.page {
-  display: none;
-}
-
-.page.active {
-  display: block;
-}
-
-.hero {
-  text-align: center;
-  margin-bottom: 40px;
-}
-
-.eyebrow {
-  color: var(--accent);
-  font-size: 10px;
-  letter-spacing: 3px;
-  font-weight: bold;
-}
-
-h1 {
-  font: clamp(38px, 7vw, 60px)/1.12
-    'Playfair Display', serif;
-  margin: 15px 0;
-}
-
-.hero p {
-  color: var(--muted);
-  line-height: 1.8;
-  font-size: 13px;
-  max-width: 520px;
-  margin: auto;
-}
-
-.home-hero {
-  padding: 75px 10px 90px;
-}
-
-.hero-buttons {
-  display: flex;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
-}
-
-.layout {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 22px;
-  align-items: start;
-}
-
-.features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.card {
-  background: var(--card);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 25px;
-}
-
-h2 {
-  font: 25px 'Playfair Display', serif;
-  margin: 0 0 10px;
-}
-
-.sub {
-  color: var(--muted);
-  font-size: 12px;
-  line-height: 1.8;
-  margin: 0 0 20px;
-}
-
-.feature {
-  min-height: 260px;
-}
-
-.feature-icon {
-  font-size: 45px;
-  color: var(--accent);
-  margin-bottom: 20px;
-}
-
-.text-link {
-  font-size: 12px;
-  color: var(--accent);
-  font-weight: 700;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
-.home-bottom {
-  text-align: center;
-  margin-top: 30px;
-  padding: 50px 20px;
-}
-
-.home-bottom .sub {
-  max-width: 450px;
-  margin: 12px auto 24px;
-}
-
-button,
-.btn {
-  font-family: 'DM Sans', sans-serif;
-}
-
-.btn {
-  display: inline-block;
-  font-size: 11px;
-  font-weight: 600;
-  cursor: pointer;
-  border: 1px solid var(--line);
-  padding: 14px 18px;
-  border-radius: 3px;
-  text-align: center;
-}
-
-.primary {
-  background: #302d27;
-  color: white;
-  border-color: #302d27;
-}
-
-.primary:hover {
-  background: #62503f;
-}
-
-.secondary {
-  background: transparent;
-  color: var(--ink);
-}
-
-.secondary:hover {
-  background: #f1e9df;
-}
-
-button:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
-}
-
-.full-width {
-  width: 100%;
-  display: block;
-  margin-top: 16px;
-}
-
-.actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 9px;
-  margin-top: 12px;
-}
-
-.note {
-  font-size: 10px;
-  color: var(--muted);
-  line-height: 1.8;
-  margin-top: 14px;
-}
-
-.status {
-  margin-top: 12px;
-  font-size: 12px;
-  line-height: 1.7;
-  color: var(--accent);
-}
-
-.error {
-  color: #a44942;
-}
-
-.camera {
-  position: relative;
-  background: #282621;
-  border-radius: 5px;
-  overflow: hidden;
-  aspect-ratio: 4 / 5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.camera video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scaleX(-1);
-  display: none;
-}
-
-.camera.active video {
-  display: block;
-}
-
-.placeholder {
-  text-align: center;
-  color: #ddd3c8;
-  padding: 25px;
-}
-
-.placeholder p {
-  font-size: 12px;
-  line-height: 1.8;
-}
-
-.overlay {
-  display: none;
-  position: absolute;
-  inset: 9% 12%;
-  border: 1px solid #ffffff9c;
-  border-radius: 48% 48% 43% 43%;
-  pointer-events: none;
-}
-
-.camera.active .overlay {
-  display: block;
-}
-
-.camera.active .placeholder {
-  display: none;
-}
-
-.camera-hint {
-  display: none;
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  right: 10px;
-  text-align: center;
-  color: white;
-  font-size: 10px;
-  background: #0007;
-  padding: 9px;
-}
-
-.camera.active .camera-hint {
-  display: block;
-}
-
-.empty-state {
-  text-align: center;
-  padding: 45px 10px;
-}
-
-.result-top,
-.saved-season {
-  padding: 18px;
-  background: #f1e9df;
-  border-radius: 4px;
-  margin: 18px 0;
-}
-
-.result-label {
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: var(--accent);
-}
-
-.result-name {
-  font: 34px 'Playfair Display', serif;
-  margin: 8px 0;
-}
-
-.result-desc {
-  font-size: 12px;
-  line-height: 1.8;
-  color: #675e54;
-}
-
-.skin-preview,
-.selected-color {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 20px 0;
-}
-
-.skin-dot {
-  width: 43px;
-  height: 43px;
-  border-radius: 50%;
-  border: 1px solid #0002;
-  background: #e7dfd5;
-  flex-shrink: 0;
-}
-
-.small {
-  font-size: 11px;
-  color: var(--muted);
-  margin-top: 5px;
-}
-
-.section-title {
-  font: 21px 'Playfair Display', serif;
-  margin: 25px 0 12px;
-}
-
-.palette {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 7px;
-}
-
-.swatch {
-  height: 75px;
-  border-radius: 3px;
-  border: 1px solid #0000000b;
-}
-
-.swatch-name {
-  text-align: center;
-  font-size: 9px;
-  color: var(--muted);
-  margin-top: 6px;
-  overflow-wrap: anywhere;
-}
-
-.palette-item {
-  cursor: pointer;
-}
-
-.tip {
-  padding: 12px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 12px;
-  line-height: 1.7;
-}
-
-.tip::before {
-  content: '✳ ';
-  color: var(--accent);
-}
-
-.upload-box {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  border: 2px dashed #d6c7b8;
-  background: #faf6f1;
-  min-height: 220px;
-  border-radius: 5px;
-  cursor: pointer;
-  text-align: center;
-  padding: 25px;
-}
-
-.upload-box:hover {
-  background: #f1e9df;
-}
-
-.upload-symbol {
-  font-size: 45px;
-  color: var(--accent);
-}
-
-.upload-box span:last-of-type {
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.outfit-preview {
-  width: 100%;
-  max-height: 420px;
-  object-fit: contain;
-  border-radius: 5px;
-  margin-top: 18px;
-  cursor: crosshair;
-  background: #f1e9df;
-}
-
-.comparison {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: 30px;
-  text-align: center;
-  margin: 25px 0;
-}
-
-.large-dot {
-  width: 85px;
-  height: 85px;
-  margin: 0 auto 8px;
-}
-
-.compare-symbol {
-  color: var(--accent);
-  font-size: 25px;
-}
-
-[hidden] {
-  display: none !important;
-}
-
-footer {
-  text-align: center;
-  padding: 25px;
-  border-top: 1px solid var(--line);
-  font-size: 10px;
-  color: var(--muted);
-  letter-spacing: 1px;
-}
-
-@media (max-width: 700px) {
-  header {
-    padding: 18px;
-    flex-direction: column;
-  }
-
-  nav {
-    justify-content: center;
-    gap: 15px;
-  }
-
-  main {
-    padding: 35px 14px 50px;
-  }
-
-  .layout,
-  .features {
-    grid-template-columns: 1fr;
-  }
-
-  .card {
-    padding: 19px;
-  }
-
-  .home-hero {
-    padding: 40px 5px 55px;
-  }
-
-  .feature {
-    min-height: auto;
-  }
-}
-</style>
+<link rel="stylesheet" href="/styles.css">
 </head>
 
 <body>
@@ -534,6 +19,8 @@ footer {
             onclick="showPage('home')">Home</button>
     <button data-target="analysis"
             onclick="showPage('analysis')">Color Analysis</button>
+    <button data-target="login" id="accountNav"
+            onclick="showPage('login')">Log in</button>
     <button data-target="checker"
             onclick="showPage('checker')">Outfit Checker</button>
   </nav>
@@ -555,16 +42,6 @@ footer {
       colors complement your features.
     </p>
 
-    <div class="hero-buttons">
-      <button class="btn primary"
-              onclick="showPage('analysis')">
-        Discover my colors
-      </button>
-      <button class="btn secondary"
-              onclick="showPage('checker')">
-        Check an outfit
-      </button>
-    </div>
   </div>
 
   <div class="features">
@@ -576,10 +53,6 @@ footer {
         Use your camera to estimate your skin undertone
         and discover your seasonal color palette.
       </p>
-      <button class="text-link"
-              onclick="showPage('analysis')">
-        Start color analysis →
-      </button>
     </article>
 
     <article class="card feature">
@@ -589,10 +62,6 @@ footer {
         Explore recommended shades inspired by
         your estimated color season.
       </p>
-      <button class="text-link"
-              onclick="showPage('analysis')">
-        View your palette →
-      </button>
     </article>
 
     <article class="card feature">
@@ -602,10 +71,6 @@ footer {
         Upload a clothing photo and compare its colors
         with your previously saved analysis.
       </p>
-      <button class="text-link"
-              onclick="showPage('checker')">
-        Check clothing colors →
-      </button>
     </article>
 
   </div>
@@ -618,12 +83,34 @@ footer {
       experimenting with outfits, accessories,
       makeup, and more.
     </p>
-    <button class="btn primary"
-            onclick="showPage('analysis')">
-      Get started
+    <button class="btn primary" onclick="showPage('analysis')">
+      Let’s get started
     </button>
   </section>
 
+</section>
+
+<!-- ACCOUNT PAGE -->
+
+<section id="login" class="page">
+  <div class="hero">
+    <div class="eyebrow">YOUR HUE ACCOUNT</div>
+    <h1 id="authHeading">Welcome back.</h1>
+    <p id="authIntro">Sign in to keep your color analysis linked to your account.</p>
+  </div>
+
+  <section class="card auth-form">
+    <form id="authForm">
+      <label for="authEmail">Email address</label>
+      <input id="authEmail" type="email" autocomplete="email" required>
+      <label for="authPassword">Password</label>
+      <input id="authPassword" type="password" autocomplete="current-password" minlength="8" required>
+      <button class="btn primary full-width" id="authSubmit" type="submit">Log in</button>
+    </form>
+    <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
+    <button class="text-link" id="authModeBtn" type="button">New here? Create an account →</button>
+    <button class="btn secondary full-width" id="logoutBtn" type="button" hidden>Log out</button>
+  </section>
 </section>
 
 <!-- COLOR ANALYSIS PAGE -->
@@ -644,9 +131,12 @@ footer {
     <section class="card">
       <h2>Camera color scan</h2>
       <p class="sub">
-        Face a window with indirect daylight.
-        Avoid filters and colored lighting.
+        Face a window in bright, indirect natural daylight. Turn off colored lights, avoid filters, and keep your face centered in the outline.
       </p>
+      <div class="gate-notice">
+        <strong>For the most useful estimate</strong>
+        Use an evenly lit, bare face. Keep your forehead and cheeks inside the oval, with hair and background outside it. The scan samples only skin-like pixels in the central face area; strong shadows, makeup, and nearby colors can affect results.
+      </div>
 
       <div class="camera" id="cameraBox">
         <video id="video" autoplay playsinline muted></video>
@@ -763,16 +253,31 @@ footer {
     </p>
   </div>
 
+  <div class="gate-notice" id="checkerGate" role="status">
+    <strong>Scan your colors before checking an outfit</strong>
+    Complete and save a color analysis first. Your palette is needed before you can upload a photo or open the outfit camera.
+    <button class="btn primary" style="margin-left:12px" onclick="showPage('analysis')">Go to color analysis</button>
+  </div>
+
   <div class="layout">
 
     <section class="card">
       <h2>Upload your outfit</h2>
       <p class="sub">
-        Choose a clear photo with natural lighting.
-        Photos with a single clothing item work best.
+        Choose a clear photo with natural lighting. Photos with a single clothing item work best.
       </p>
 
-      <label class="upload-box" for="outfitUpload">
+      <div class="camera" id="outfitCameraBox" hidden>
+        <video id="outfitVideo" autoplay playsinline muted></video>
+        <div class="camera-hint" id="outfitCameraHint">Click a clothing color to sample it</div>
+      </div>
+      <div class="actions">
+        <button class="secondary" id="outfitCameraBtn" type="button">Open outfit camera</button>
+        <button class="secondary" id="outfitCameraStopBtn" type="button" disabled>Close camera</button>
+      </div>
+      <p class="note">In the live preview, click a clothing area to sample its color. Camera use requires permission and usually HTTPS or localhost.</p>
+
+      <label class="upload-box" for="outfitUpload" id="outfitUploadLabel">
         <span class="upload-symbol">＋</span>
         <strong>Choose a photo</strong>
         <span>JPG, PNG, or WEBP</span>
@@ -890,6 +395,25 @@ footer {
 
 // PAGE NAVIGATION
 
+async function loadPageFiles() {
+  const pageIds = ["home", "login", "analysis", "checker"];
+  try {
+    await Promise.all(pageIds.map(async id => {
+      const response = await fetch(`/pages/${id}.html`);
+      if (!response.ok) throw new Error(`Could not load ${id} page`);
+      const markup = await response.text();
+      const page = new DOMParser().parseFromString(markup, "text/html").querySelector(".page");
+      if (!page || page.id !== id) throw new Error(`Invalid ${id} page file`);
+      document.getElementById(id).replaceWith(page);
+    }));
+  } catch (error) {
+    console.warn("Using the built-in page markup:", error);
+  }
+  initApp();
+}
+
+function initApp() {
+
 function showPage(page) {
   document.querySelectorAll(".page").forEach(section => {
     section.classList.remove("active");
@@ -908,9 +432,8 @@ function showPage(page) {
     updateSavedSeason();
   }
 
-  if (page !== "analysis") {
-    stopCamera();
-  }
+  if (page !== "analysis") stopCamera();
+  if (page !== "checker") stopOutfitCamera();
 
   window.scrollTo({top: 0, behavior: "smooth"});
 }
@@ -997,7 +520,7 @@ function getClientId() {
 async function loadRemoteAnalysis() {
   try {
     const response = await fetch("/api/analysis", {
-      headers: { "X-Client-Id": getClientId() }
+      headers: authHeaders({ "X-Client-Id": getClientId() })
     });
     if (!response.ok) return;
     const result = await response.json();
@@ -1109,6 +632,23 @@ const ctx = canvas.getContext("2d", {
 });
 
 let stream = null;
+let outfitStream = null;
+let authToken = localStorage.getItem("hueAuthToken") || "";
+let authEmail = "";
+let registering = false;
+
+function authHeaders(headers = {}) {
+  return authToken ? {...headers, Authorization: `Bearer ${authToken}`} : headers;
+}
+
+function stopOutfitCamera() {
+  if (outfitStream) outfitStream.getTracks().forEach(track => track.stop());
+  outfitStream = null;
+  $("outfitVideo").srcObject = null;
+  $("outfitCameraBox").hidden = true;
+  $("outfitCameraBtn").disabled = !saved;
+  $("outfitCameraStopBtn").disabled = true;
+}
 
 function stopCamera() {
   if (stream) {
@@ -1185,6 +725,10 @@ function sampleSkin() {
          y < (ry + rh) * h; y += 2) {
       for (let x = Math.floor(rx * w);
            x < (rx + rw) * w; x += 2) {
+
+        const faceX = (x / w - 0.5) / 0.36;
+        const faceY = (y / h - 0.49) / 0.43;
+        if (faceX * faceX + faceY * faceY > 0.78) continue;
 
         const i = (y * w + x) * 4;
         const r = pixels[i];
@@ -1277,10 +821,10 @@ $("scanBtn").addEventListener("click", () => {
 
     fetch("/api/analysis", {
       method: "POST",
-      headers: {
+      headers: authHeaders({
         "Content-Type": "application/json",
         "X-Client-Id": getClientId()
-      },
+      }),
       body: JSON.stringify(result)
     }).then(response => {
       if (!response.ok) throw new Error("API save failed");
@@ -1337,6 +881,11 @@ function updateSavedSeason() {
   }
 
   $("checkBtn").disabled = !saved || !selectedRGB;
+  $("checkerGate").hidden = Boolean(saved);
+  $("outfitUpload").disabled = !saved;
+  $("outfitUploadLabel").style.pointerEvents = saved ? "auto" : "none";
+  $("outfitUploadLabel").style.opacity = saved ? "1" : "0.45";
+  $("outfitCameraBtn").disabled = !saved;
 }
 
 $("outfitUpload").addEventListener("change", e => {
@@ -1346,6 +895,11 @@ $("outfitUpload").addEventListener("change", e => {
   if (!file.type.startsWith("image/")) {
     $("checkerStatus").textContent =
       "Please choose an image file.";
+    return;
+  }
+
+  if (!saved) {
+    $("checkerStatus").textContent = "Scan your colors before uploading an outfit.";
     return;
   }
 
@@ -1426,6 +980,10 @@ $("outfitPreview").addEventListener("click", e => {
     py / displayH * outfitCanvas.height
   );
 
+  sampleOutfitPixel(x, y);
+});
+
+function sampleOutfitPixel(x, y) {
   const rs = [], gs = [], bs = [];
 
   for (let dy = -3; dy <= 3; dy++) {
@@ -1466,6 +1024,45 @@ $("outfitPreview").addEventListener("click", e => {
   $("checkerStatus").textContent = saved
     ? "Color selected. Ready to check!"
     : "Complete your face scan first.";
+}
+
+$("outfitCameraBtn").addEventListener("click", async () => {
+  if (!saved) {
+    $("checkerStatus").textContent = "Scan your colors before opening the outfit camera.";
+    return;
+  }
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw new Error("Camera requires HTTPS or localhost.");
+    stopOutfitCamera();
+    outfitStream = await navigator.mediaDevices.getUserMedia({audio: false, video: {facingMode: "environment"}});
+    $("outfitVideo").srcObject = outfitStream;
+    await $("outfitVideo").play();
+    $("outfitCameraBox").hidden = false;
+    $("outfitCameraBtn").disabled = true;
+    $("outfitCameraStopBtn").disabled = false;
+    $("checkerStatus").textContent = "Camera ready. Click a clothing area to select its color.";
+  } catch (error) {
+    $("checkerStatus").textContent = error.message;
+  }
+});
+
+$("outfitCameraStopBtn").addEventListener("click", stopOutfitCamera);
+
+$("outfitVideo").addEventListener("click", event => {
+  const videoElement = event.currentTarget;
+  if (!saved || videoElement.readyState < 2) return;
+  const rect = videoElement.getBoundingClientRect();
+  const scale = Math.max(rect.width / videoElement.videoWidth, rect.height / videoElement.videoHeight);
+  const shownWidth = videoElement.videoWidth * scale;
+  const shownHeight = videoElement.videoHeight * scale;
+  const x = Math.floor((event.clientX - rect.left - (rect.width - shownWidth) / 2) / scale);
+  const y = Math.floor((event.clientY - rect.top - (rect.height - shownHeight) / 2) / scale);
+  if (x < 0 || y < 0 || x >= videoElement.videoWidth || y >= videoElement.videoHeight) return;
+  outfitCanvas.width = videoElement.videoWidth;
+  outfitCanvas.height = videoElement.videoHeight;
+  outfitCtx.drawImage(videoElement, 0, 0);
+  sampleOutfitPixel(x, y);
+  $("checkerStatus").textContent = "Camera color selected. Ready to check!";
 });
 
 // COLOR COMPARISON
@@ -1591,7 +1188,104 @@ try {
 
 updateSavedSeason();
 loadRemoteAnalysis();
-window.addEventListener("pagehide", stopCamera);
+
+$("authModeBtn").addEventListener("click", () => {
+  registering = !registering;
+  $("authHeading").textContent = registering ? "Create your account." : "Welcome back.";
+  $("authIntro").textContent = registering
+    ? "Create an account to keep your color analysis linked to you."
+    : "Sign in to keep your color analysis linked to your account.";
+  $("authPassword").autocomplete = registering ? "new-password" : "current-password";
+  $("authSubmit").textContent = registering ? "Create account" : "Log in";
+  $("authModeBtn").textContent = registering ? "Already have an account? Log in →" : "New here? Create an account →";
+  $("authMessage").textContent = registering ? "Use a password with at least 8 characters." : "";
+});
+
+function refreshAccountUI() {
+  $("accountNav").textContent = authEmail ? "Account" : "Log in";
+  $("authModeBtn").hidden = Boolean(authEmail);
+  $("authForm").hidden = Boolean(authEmail);
+  $("logoutBtn").hidden = !authEmail;
+  if (authEmail) {
+    $("authHeading").textContent = "You're signed in.";
+    $("authIntro").textContent = `Your color analysis is linked to ${authEmail}.`;
+    $("authMessage").textContent = "Your saved palette will be available when you sign in again.";
+  }
+}
+
+$("authForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  $("authSubmit").disabled = true;
+  $("authMessage").textContent = registering ? "Creating your account…" : "Signing in…";
+  try {
+    const response = await fetch(registering ? "/api/auth/register" : "/api/auth/login", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({email: $("authEmail").value, password: $("authPassword").value})
+    });
+    const result = await response.json();
+    if (!response.ok) throw new Error(result.error || "Could not sign in.");
+    authToken = result.token;
+    authEmail = result.email;
+    localStorage.setItem("hueAuthToken", authToken);
+    refreshAccountUI();
+    const localAnalysis = localStorage.getItem("hueColorAnalysis");
+    const remote = await fetch("/api/analysis", {headers: authHeaders({"X-Client-Id": getClientId()})});
+    if (remote.ok) {
+      const analysis = await remote.json();
+      if (seasons[analysis.season]) {
+        localStorage.setItem("hueColorAnalysis", JSON.stringify(analysis));
+        displayResults(analysis);
+      }
+    } else if (localAnalysis) {
+      const analysis = JSON.parse(localAnalysis);
+      await fetch("/api/analysis", {
+        method: "POST",
+        headers: authHeaders({"Content-Type": "application/json", "X-Client-Id": getClientId()}),
+        body: JSON.stringify(analysis)
+      });
+    }
+    updateSavedSeason();
+  } catch (error) {
+    $("authMessage").textContent = error.message;
+  } finally {
+    $("authSubmit").disabled = false;
+  }
+});
+
+$("logoutBtn").addEventListener("click", async () => {
+  try { await fetch("/api/auth/logout", {method: "POST", headers: authHeaders()}); } catch {}
+  authToken = "";
+  authEmail = "";
+  localStorage.removeItem("hueAuthToken");
+  registering = false;
+  refreshAccountUI();
+  updateSavedSeason();
+  $("authMessage").textContent = "You have been logged out.";
+});
+
+async function restoreAccount() {
+  if (!authToken) return;
+  try {
+    const response = await fetch("/api/auth/me", {headers: authHeaders()});
+    if (!response.ok) throw new Error("Session expired");
+    const account = await response.json();
+    authEmail = account.email;
+    refreshAccountUI();
+    await loadRemoteAnalysis();
+  } catch {
+    authToken = "";
+    localStorage.removeItem("hueAuthToken");
+  }
+}
+restoreAccount();
+  window.addEventListener("pagehide", () => {
+    stopCamera();
+    stopOutfitCamera();
+  });
+}
+
+loadPageFiles();
 
 </script>
 </body>

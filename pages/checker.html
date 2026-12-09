@@ -1,0 +1,28 @@
+<section id="checker" class="page">
+  <div class="hero"><div class="eyebrow">YOUR PERSONAL STYLE ASSISTANT</div><h1>Does this color suit you?</h1><p>Upload a photo of clothing, a hijab, or an accessory and compare its color with your saved analysis.</p></div>
+  <div class="gate-notice" id="checkerGate" role="status"><strong>Scan your colors before checking an outfit</strong>Complete and save a color analysis first. Your palette is needed before you can upload a photo or open the outfit camera.<button class="btn primary" style="margin-left:12px" onclick="showPage('analysis')">Go to color analysis</button></div>
+  <div class="layout">
+    <section class="card">
+      <h2>Upload your outfit</h2><p class="sub">Choose a clear photo with natural lighting. Photos with a single clothing item work best.</p>
+      <div class="camera" id="outfitCameraBox" hidden><video id="outfitVideo" autoplay playsinline muted></video><div class="camera-hint" id="outfitCameraHint">Click a clothing color to sample it</div></div>
+      <div class="actions"><button class="secondary" id="outfitCameraBtn" type="button">Open outfit camera</button><button class="secondary" id="outfitCameraStopBtn" type="button" disabled>Close camera</button></div>
+      <p class="note">In the live preview, click a clothing area to sample its color. Camera use requires permission and usually HTTPS or localhost.</p>
+      <label class="upload-box" for="outfitUpload" id="outfitUploadLabel"><span class="upload-symbol">＋</span><strong>Choose a photo</strong><span>JPG, PNG, or WEBP</span><input type="file" id="outfitUpload" accept="image/*" hidden></label>
+      <div id="photoArea" hidden><img id="outfitPreview" alt="Uploaded outfit" class="outfit-preview"><p class="note">Click the clothing area in the photo to select the color you want to check.</p></div>
+      <div class="selected-color"><div class="skin-dot" id="selectedDot"></div><div><strong>Selected clothing color</strong><div class="small" id="selectedHex">No color selected</div></div></div>
+      <button class="btn primary full-width" id="checkBtn" disabled>Check this color</button>
+      <div class="status" id="checkerStatus"></div><canvas id="outfitCanvas" hidden></canvas>
+    </section>
+    <section class="card">
+      <h2>Your outfit match</h2><p class="sub">Compare clothing colors against your saved seasonal color palette.</p>
+      <div class="saved-season"><div class="result-label">YOUR SAVED COLOR SEASON</div><div class="result-name" id="savedSeason">Not scanned yet</div><p class="result-desc" id="savedMessage">Complete your color analysis first.</p><button class="text-link" onclick="showPage('analysis')">Go to color analysis →</button></div>
+      <div id="checkerEmpty" class="empty-state"><div class="feature-icon">◇</div><h2>Your result awaits.</h2><p class="sub">Upload an outfit photo and select a color to see how it matches your palette.</p></div>
+      <div id="matchResults" hidden>
+        <div class="result-top"><div class="result-label">COLOR COMPATIBILITY</div><div class="result-name" id="matchTitle"></div><p class="result-desc" id="matchDescription"></p></div>
+        <div class="comparison"><div><div class="skin-dot large-dot" id="clothingDot"></div><div class="small">Your clothing</div></div><div class="compare-symbol">↔</div><div><div class="skin-dot large-dot" id="closestDot"></div><div class="small">Closest palette shade</div></div></div>
+        <p class="result-desc" id="closestColorName"></p><h3 class="section-title">Your recommended palette</h3><div class="palette" id="checkerPalette"></div>
+        <p class="note">This is an approximate color comparison, not a guarantee that a color will or will not suit you.</p>
+      </div>
+    </section>
+  </div>
+</section>
