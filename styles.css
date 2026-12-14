@@ -79,16 +79,55 @@ nav button:hover {
   cursor: crosshair;
 }
 
+#outfitVideo {
+  transform: none;
+}
+
 .auth-form {
   max-width: 460px;
   margin: 0 auto;
 }
 
-.auth-form label {
+.auth-form label,
+.manual-analysis label {
   display: block;
   margin: 16px 0 6px;
   font-size: 12px;
   font-weight: 600;
+}
+
+.manual-analysis {
+  margin: 22px 0;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #faf6f1;
+}
+
+.manual-analysis h3 {
+  margin: 0 0 8px;
+  font: 20px 'Playfair Display', serif;
+}
+
+.manual-analysis .sub {
+  margin-bottom: 12px;
+}
+
+.manual-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.manual-analysis select {
+  width: 100%;
+  min-height: 42px;
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: white;
+  color: var(--ink);
+  font: 12px 'DM Sans', sans-serif;
 }
 
 .auth-form input {
@@ -546,7 +585,8 @@ footer {
   }
 
   .layout,
-  .features {
+  .features,
+  .manual-grid {
     grid-template-columns: 1fr;
   }
 

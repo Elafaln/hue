@@ -135,8 +135,38 @@
       </p>
       <div class="gate-notice">
         <strong>For the most useful estimate</strong>
-        Use an evenly lit, bare face. Keep your forehead and cheeks inside the oval, with hair and background outside it. The scan samples only skin-like pixels in the central face area; strong shadows, makeup, and nearby colors can affect results.
+        Face a window in bright, indirect natural daylight. Use a bare face without filters, keep your forehead and cheeks inside the oval, and move hair, clothing, and the background outside it. The scan samples small areas around the center of your face and rejects some non-skin-like pixels, but shadows, makeup, and reflected colors can still affect the estimate.
       </div>
+
+      <section class="manual-analysis">
+        <h3>Prefer a traditional self-assessment?</h3>
+        <p class="sub">Choose the undertone and overall coloring that seem closest to you. Compare gold and silver jewelry in natural light, and use your natural hair and eye coloring as context. This is an alternative to the camera estimate.</p>
+        <form id="manualAnalysisForm">
+          <div class="manual-grid">
+            <div>
+              <label for="manualTone">Your undertone</label>
+              <select id="manualTone" required>
+                <option value="" selected disabled>Choose an undertone</option>
+                <option value="Warm-leaning">Warm — gold often feels more harmonious</option>
+                <option value="Cool-leaning">Cool — silver often feels more harmonious</option>
+                <option value="Neutral-leaning">Neutral — both metals seem to work</option>
+                <option value="Olive-leaning">Olive — a subtle green or golden cast</option>
+              </select>
+            </div>
+            <div>
+              <label for="manualDepth">Your overall coloring</label>
+              <select id="manualDepth" required>
+                <option value="" selected disabled>Choose the closest description</option>
+                <option value="light">Light or fresh</option>
+                <option value="soft">Soft or muted</option>
+                <option value="deep">Deep or rich</option>
+                <option value="clear">Clear or high-contrast</option>
+              </select>
+            </div>
+          </div>
+          <button class="btn secondary full-width" type="submit">Get my manual color analysis</button>
+        </form>
+      </section>
 
       <div class="camera" id="cameraBox">
         <video id="video" autoplay playsinline muted></video>
@@ -203,7 +233,7 @@
         <div class="skin-preview">
           <div class="skin-dot" id="skinDot"></div>
           <div>
-            <strong>Sampled skin color</strong>
+            <strong id="sampleLabel">Camera-sampled skin color</strong>
             <div class="small" id="sampleHex"></div>
           </div>
         </div>
@@ -395,23 +425,6 @@
 
 // PAGE NAVIGATION
 
-async function loadPageFiles() {
-  const pageIds = ["home", "login", "analysis", "checker"];
-  try {
-    await Promise.all(pageIds.map(async id => {
-      const response = await fetch(`/pages/${id}.html`);
-      if (!response.ok) throw new Error(`Could not load ${id} page`);
-      const markup = await response.text();
-      const page = new DOMParser().parseFromString(markup, "text/html").querySelector(".page");
-      if (!page || page.id !== id) throw new Error(`Invalid ${id} page file`);
-      document.getElementById(id).replaceWith(page);
-    }));
-  } catch (error) {
-    console.warn("Using the built-in page markup:", error);
-  }
-  initApp();
-}
-
 function initApp() {
 
 function showPage(page) {
@@ -437,6 +450,8 @@ function showPage(page) {
 
   window.scrollTo({top: 0, behavior: "smooth"});
 }
+
+window.showPage = showPage;
 
 // COLOR PALETTES
 
@@ -646,6 +661,7 @@ function stopOutfitCamera() {
   outfitStream = null;
   $("outfitVideo").srcObject = null;
   $("outfitCameraBox").hidden = true;
+  $("outfitCameraBox").classList.remove("active");
   $("outfitCameraBtn").disabled = !saved;
   $("outfitCameraStopBtn").disabled = true;
 }
@@ -779,6 +795,9 @@ function displayResults(result) {
     "sampled camera colors.";
 
   $("skinDot").style.background = hex;
+  $("sampleLabel").textContent = result.method === "manual"
+    ? "Illustrative reference color (not sampled)"
+    : "Camera-sampled skin color";
   $("sampleHex").textContent = hex;
 
   $("seasonName").textContent = season;
@@ -796,6 +815,52 @@ function displayResults(result) {
   });
 }
 
+function saveAnalysis(result, statusElement = "status") {
+  localStorage.setItem("hueColorAnalysis", JSON.stringify(result));
+  displayResults(result);
+  updateSavedSeason();
+  $(statusElement).classList.remove("error");
+  $(statusElement).textContent = "Saving your palette...";
+
+  fetch("/api/analysis", {
+    method: "POST",
+    headers: authHeaders({
+      "Content-Type": "application/json",
+      "X-Client-Id": getClientId()
+    }),
+    body: JSON.stringify(result)
+  }).then(response => {
+    if (!response.ok) throw new Error("API save failed");
+    $(statusElement).textContent = "Analysis complete! Your palette is saved on this device and to the server.";
+  }).catch(() => {
+    $(statusElement).textContent = "Analysis complete! Your palette is saved on this device.";
+  });
+}
+
+$("manualAnalysisForm").addEventListener("submit", event => {
+  event.preventDefault();
+  const tone = $("manualTone").value;
+  const depth = $("manualDepth").value;
+  if (!tone || !depth) return;
+
+  let season;
+  if (tone === "Warm-leaning" || tone === "Olive-leaning") {
+    season = depth === "light" ? "Spring" : "Autumn";
+  } else if (tone === "Cool-leaning") {
+    season = depth === "soft" || depth === "light" ? "Summer" : "Winter";
+  } else {
+    season = depth === "light" || depth === "soft" ? "Summer" : "Winter";
+  }
+
+  const referenceColors = {
+    "Warm-leaning": "#C98B68",
+    "Cool-leaning": "#AE8588",
+    "Neutral-leaning": "#B99A88",
+    "Olive-leaning": "#A99168"
+  };
+  saveAnalysis({season, tone, hex: referenceColors[tone], method: "manual"});
+});
+
 $("scanBtn").addEventListener("click", () => {
   try {
     if (!stream || video.readyState < 2) {
@@ -809,33 +874,8 @@ $("scanBtn").addEventListener("click", () => {
     const season = suggestSeason(tone, rgb);
     const hex = rgbToHex(rgb.r, rgb.g, rgb.b);
 
-    const result = {season, tone, hex};
-
-    localStorage.setItem(
-      "hueColorAnalysis",
-      JSON.stringify(result)
-    );
-
-    displayResults(result);
-    updateSavedSeason();
-
-    fetch("/api/analysis", {
-      method: "POST",
-      headers: authHeaders({
-        "Content-Type": "application/json",
-        "X-Client-Id": getClientId()
-      }),
-      body: JSON.stringify(result)
-    }).then(response => {
-      if (!response.ok) throw new Error("API save failed");
-      $("status").textContent =
-        "Scan complete! Your palette was saved on this device and to the server.";
-    }).catch(() => {
-      $("status").textContent =
-        "Scan complete! Your palette is saved on this device.";
-    });
-
-    $("status").textContent = "Saving your palette...";
+    const result = {season, tone, hex, method: "camera"};
+    saveAnalysis(result);
 
   } catch (error) {
     $("status").textContent = error.message;
@@ -1038,6 +1078,7 @@ $("outfitCameraBtn").addEventListener("click", async () => {
     $("outfitVideo").srcObject = outfitStream;
     await $("outfitVideo").play();
     $("outfitCameraBox").hidden = false;
+    $("outfitCameraBox").classList.add("active");
     $("outfitCameraBtn").disabled = true;
     $("outfitCameraStopBtn").disabled = false;
     $("checkerStatus").textContent = "Camera ready. Click a clothing area to select its color.";
@@ -1285,7 +1326,7 @@ restoreAccount();
   });
 }
 
-loadPageFiles();
+initApp();
 
 </script>
 </body>

@@ -1,0 +1,40 @@
+<section id="analysis" class="page">
+  <div class="hero"><div class="eyebrow">YOUR COLOR, DISCOVERED</div><h1>Meet your colors.</h1><p>Use your camera to estimate your skin undertone and discover a personalized seasonal palette.</p></div>
+  <div class="layout">
+    <section class="card">
+      <h2>Camera color scan</h2>
+      <p class="sub">Face a window in bright, indirect natural daylight. Turn off colored lights, avoid filters, and keep your face centered in the outline.</p>
+      <div class="gate-notice"><strong>For the most useful estimate</strong>Face a window in bright, indirect natural daylight. Use a bare face without filters, keep your forehead and cheeks inside the oval, and move hair, clothing, and the background outside it. The scan samples small areas around the center of your face and rejects some non-skin-like pixels, but shadows, makeup, and reflected colors can still affect the estimate.</div>
+      <section class="manual-analysis">
+        <h3>Prefer a traditional self-assessment?</h3>
+        <p class="sub">Choose the undertone and overall coloring that seem closest to you. Compare gold and silver jewelry in natural light, and use your natural hair and eye coloring as context. This is an alternative to the camera estimate.</p>
+        <form id="manualAnalysisForm">
+          <div class="manual-grid">
+            <div><label for="manualTone">Your undertone</label><select id="manualTone" required><option value="" selected disabled>Choose an undertone</option><option value="Warm-leaning">Warm — gold often feels more harmonious</option><option value="Cool-leaning">Cool — silver often feels more harmonious</option><option value="Neutral-leaning">Neutral — both metals seem to work</option><option value="Olive-leaning">Olive — a subtle green or golden cast</option></select></div>
+            <div><label for="manualDepth">Your overall coloring</label><select id="manualDepth" required><option value="" selected disabled>Choose the closest description</option><option value="light">Light or fresh</option><option value="soft">Soft or muted</option><option value="deep">Deep or rich</option><option value="clear">Clear or high-contrast</option></select></div>
+          </div>
+          <button class="btn secondary full-width" type="submit">Get my manual color analysis</button>
+        </form>
+      </section>
+      <div class="camera" id="cameraBox"><video id="video" autoplay playsinline muted></video><div class="overlay"></div><div class="placeholder"><div class="feature-icon">◎</div><strong>Your camera preview</strong><p>Position your face inside the outline with your forehead and cheeks visible.</p></div><div class="camera-hint">Face forward · Natural daylight · No filters</div></div>
+      <div class="actions"><button class="primary" id="startBtn">Enable camera</button><button class="secondary" id="scanBtn" disabled>Scan my colors</button></div>
+      <div class="status" id="status">Your camera starts only after permission.</div>
+      <p class="note">Camera images are processed locally in your browser. Camera access generally requires HTTPS or localhost.</p>
+      <canvas id="canvas" hidden></canvas>
+    </section>
+    <section class="card">
+      <h2>Your color report</h2><p class="sub">Your estimated undertone, seasonal palette, and styling inspiration.</p>
+      <div id="empty" class="empty-state"><div class="feature-icon">✳</div><h2>Your palette awaits.</h2><p class="sub">Scan your face in natural light to discover your suggested colors.</p></div>
+      <div id="results" hidden>
+        <div class="result-top"><div class="result-label">ESTIMATED UNDERTONE</div><div class="result-name" id="undertone"></div><p class="result-desc" id="undertoneDesc"></p></div>
+        <div class="skin-preview"><div class="skin-dot" id="skinDot"></div><div><strong id="sampleLabel">Camera-sampled skin color</strong><div class="small" id="sampleHex"></div></div></div>
+        <div class="result-label">YOUR SUGGESTED COLOR SEASON</div><div class="result-name" id="seasonName"></div><p class="result-desc" id="seasonDesc"></p>
+        <h3 class="section-title">Your palette</h3><div class="palette" id="palette"></div>
+        <h3 class="section-title">Colors to try</h3><div id="tips"></div>
+        <p class="note">This is an approximate camera-based estimate, not a professionally validated seasonal analysis.</p>
+        <button class="btn primary full-width" onclick="showPage('checker')">Check clothing with my palette</button>
+        <button class="btn secondary full-width" id="againBtn">Scan again</button>
+      </div>
+    </section>
+  </div>
+</section>

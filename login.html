@@ -1,0 +1,13 @@
+<section id="login" class="page">
+  <div class="hero"><div class="eyebrow">YOUR HUE ACCOUNT</div><h1 id="authHeading">Welcome back.</h1><p id="authIntro">Sign in to keep your color analysis linked to your account.</p></div>
+  <section class="card auth-form">
+    <form id="authForm">
+      <label for="authEmail">Email address</label><input id="authEmail" type="email" autocomplete="email" required>
+      <label for="authPassword">Password</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required>
+      <button class="btn primary full-width" id="authSubmit" type="submit">Log in</button>
+    </form>
+    <div class="auth-message" id="authMessage" role="status" aria-live="polite"></div>
+    <button class="text-link" id="authModeBtn" type="button">New here? Create an account →</button>
+    <button class="btn secondary full-width" id="logoutBtn" type="button" hidden>Log out</button>
+  </section>
+</section>
